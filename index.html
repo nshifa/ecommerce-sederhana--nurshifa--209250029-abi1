@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toko Online Casing Lucu | Fafa Land Case | Spesialis iPhone 12</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* CSS Sederhana agar tampilan lebih rapi dan responsif */
+        html { scroll-behavior: smooth;}
+        body { font-family: 'Poppins', sans-serif; margin: 0; padding: 0; line-height: 1.6; color: #333; }
+        header { background: #f3add1; color: #fff; padding: 0.5rem 2rem; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 1000; }
+        .logo h1 { margin: 0; font-size: 1.8rem; font-weight: bold; text-transform: uppercase; }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 15px;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Mengatur posisi dropdown */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        /* Sembunyikan menu pilihan secara default */
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #fff;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+            z-index: 1;
+            border-radius: 8px;
+            overflow: hidden;
+            top: 100%; /* Muncul tepat di bawah menu Kategori */
+        }
+
+        /* Link di dalam dropdown */
+        .dropdown-content a {
+            color: #333 !important; /* Warna teks hitam agar terbaca */
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            text-align: left;
+            transition: 0.3s;
+        }
+
+        /* Efek saat pilihan dropdown disentuh */
+        .dropdown-content a:hover {
+            background-color: #f1f1f1;
+            color: #f3aee5 !important;
+            transform: none; /* Jangan melompat seperti menu utama */
+        }
+
+        /* Tampilkan dropdown saat menu Kategori di-hover */
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+        /* Animasi Navigasi Halus */
+        nav ul { list-style: none; display: flex; gap: 10px; margin: 0; padding: 0; }
+        nav a { 
+            color: white; 
+            text-decoration: none; 
+            font-weight: bold;
+            padding: 8px 12px;
+            border-radius: 5px;
+            /* Transisi gerakan mulus selama 0.3 detik */
+            transition: all 0.3s ease-in-out; 
+            display: inline-block;
+        }
+        /* Efek saat kursor diarahkan ke menu */
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.2); 
+            color: #ffeb3b; 
+            transform: translateY(-5px); /* Menu melompat sedikit ke atas */
+        }
+        /* Efek saat menu diklik */
+        nav a:active {
+            transform: scale(0.9); /* Menu mengempis seolah tertekan */
+        }
+
+        .hero { 
+            background: #fdf2f8; 
+            padding: 0; /* Ubah jadi 0 agar gambar tidak ada jarak ke pinggir */
+            text-align: center; 
+            margin: 0; /* Hapus margin agar menempel ke ujung layar */
+            width: 100%; 
+        }
+        .hero img {
+            width: 100%;
+            height: 350px; /* Atur tinggi sesuai batas garis merahmu */
+            object-fit: cover; /* Ini yang bikin gambar penuh ke samping */
+            object-position: center; /* Memastikan bagian tengah gambar tetap kelihatan */
+            display: block;
+        }
+        .hero-content { 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            padding: 40px 20px; /* Jarak atas-bawah 40px, kiri-kanan 20px */
+        }
+        .hero h2 { color: #f3aef0f8; font-size: 2.5rem; margin-bottom: 10px; }
+        .hero p { font-size: 1.2rem; color: #555; max-width: 600px; margin-bottom: 20px; }
+        .hero button { background: #e6dfe500; color: #000000; border: none; padding: 12px 24px; cursor: pointer; border-radius: 25px; font-weight: bold; font-size: 1rem; transition: background 0.3s; }
+        .hero button:hover { background: #f37ef3ee; }
+
+        .produk-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; padding: 20px; }
+        .produk-card { border: 1px solid #eee; padding: 15px; text-align: center; border-radius: 8px; background: white; transition: transform 0.2s, box-shadow 0.2s; }
+        .produk-card:hover { transform: translateY(-5px); box-shadow: 0 5px 10px rgba(0,0,0,0.1); }
+        .produk-card img { width: 100%; height: 180px; object-fit: cover; border-radius: 8px; margin-bottom: 10px; }
+        .produk-card h3 { margin: 10px 0 5px; font-size: 1.1rem; }
+        .produk-card p { color: #888; font-size: 0.9rem; margin-bottom: 15px; }
+        .produk-card .harga { color: #f38aed; font-weight: bold; font-size: 1.1rem; margin-bottom: 10px; }
+        .produk-card button { background: #28a745; color: white; border: none; padding: 10px 15px; cursor: pointer; border-radius: 5px; transition: background 0.3s; width: 100%; }
+        .produk-card button:hover { background: #218838; }
+
+        footer { background: #333; color: white; text-align: center; padding: 20px; margin-top: 20px; font-size: 0.9rem; }
+        footer p { margin: 5px 0; }
+
+                /* Styling untuk item Keranjang agar bisa menampung badge */
+        .cart-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+
+        /* Badge angka merah di atas keranjang */
+        #cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: #ff3b3b; /* Warna merah notifikasi */
+            color: white;
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 50%;
+            font-weight: bold;
+            display: none; /* Sembunyikan jika masih 0 */
+        }
+
+                /* Gaya untuk Jendela Keranjang (Modal) */
+        .modal-cart {
+            display: none; 
+            position: fixed; 
+            z-index: 2000; 
+            left: 0; top: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 10% auto;
+            padding: 20px;
+            border-radius: 15px;
+            width: 80%;
+            max-width: 500px;
+            text-align: left;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .close-btn {
+            float: right;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: #f4abf1;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <h1>Fafa Land Case</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#produk">Produk</a></li>
+                
+                <li class="dropdown">
+                    <a href="#">Kategori <i class="fas fa-caret-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="#">Android</a>
+                        <a href="#">Apple</a>
+                        <a href="#">Tab</a>
+                        <a href="#">Laptop</a>
+                    </div>
+                </li>
+                
+                <li>
+                    <a href="javascript:void(0)" class="cart-wrapper" onclick="openCart()">
+                        Keranjang <i class="fas fa-shopping-cart"></i>
+                        <span id="cart-count">0</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <img src="banner.png" alt="Banner Fafa Land Case">
+            <div class="hero-content">
+                <h2>Selamat Datang di Toko Online Fafa Land Case!</h2>
+                <a href="#produk"><button>Ayo Lihat Koleksinya!</button></a>
+            </div>
+        </section>
+
+        <section id="produk">
+            <h2 style="text-align: center; margin-top: 30px; color: #fca1f7;">Koleksi Casing Ter-Cute</h2>
+            <div class="produk-container">
+                
+                <article class="produk-card" id="produk-1">
+                    <img src="PandaHug12.jpeg" alt="Casing iPhone 12 Lucu Panda Menggemaskan Berbahan Lembut">
+                    <h3>Panda Hug Phone Case</h3>
+                    <p class="harga">Rp 75.000</p>
+                    <button type="button">Tambah ke Keranjang</button>
+                </article>
+
+                <article class="produk-card" id="produk-2">
+                    <img src="Monkey12.jpeg" alt="Casing iPhone 12 Lucu Monyet Playful dengan Latar Belakang Warna-warni">
+                    <h3>Monkey Playtime Case</h3>
+                    <p class="harga">Rp 75.000</p>
+                    <button type="button">Tambah ke Keranjang</button>
+                </article>
+
+                <article class="produk-card" id="produk-3">
+                    <img src="HappyPiggy12.jpeg" alt="Casing iPhone 12 Lucu Babi Ceria dengan Senyum Lebar">
+                    <h3>Happy Piggy Case</h3>
+                    <p class="harga">Rp 75.000</p>
+                    <button type="button">Tambah ke Keranjang</button>
+                </article>
+
+                <article class="produk-card" id="produk-4">
+                    <img src="Kitty12.jpeg" alt="Casing iPhone 12 Lucu Kucing Imut dengan Mata Besar">
+                    <h3>Kitty Star Eyes Case</h3>
+                    <p class="harga">Rp 75.000</p>
+                    <button type="button">Tambah ke Keranjang</button>
+                </article>
+
+                <article class="produk-card" id="produk-1">
+                    <img src="PandaHug12(2).jpeg" alt="Casing iPhone 12 Panda">
+                    <h3>Panda Hug Phone Case</h3>
+                    <p class="harga">Rp 75.000</p>
+                    <button type="button">Tambah ke Keranjang</button>
+                </article>
+
+                <article class="produk-card" id="produk-samsung-1">
+                    <img src="S24Space.jpeg" alt="Casing Samsung Galaxy Lucu">
+                    <h3>Samsung S24 Ultra - Space Star</h3>
+                    <p class="harga">Rp 85.000</p>
+                    <button type="button">Tambah ke Keranjang</button>
+                </article>
+
+                <article class="produk-card" id="produk-vivo-1">
+                    <img src="V30Pastel.jpeg" alt="Casing Vivo Lucu">
+                    <h3>Vivo V30 - Pastel Flower</h3>
+                    <p class="harga">Rp 65.000</p>
+                    <button type="button">Tambah ke Keranjang</button>
+                </article>
+
+                <article class="produk-card" id="produk-xiaomi-1">
+                    <img src="14CoolRobot.jpeg" alt="Casing Xiaomi Lucu">
+                    <h3>Xiaomi 14 - Cool Robot</h3>
+                    <p class="harga">Rp 70.000</p>
+                    <button type="button">Tambah ke Keranjang</button>
+                </article>
+
+                <article class="produk-card" id="produk-samsung-2">
+                    <img src="A55JellyBear.jpeg" alt="Casing Samsung A Series">
+                    <h3>Samsung A55 - Jelly Bear</h3>
+                    <p class="harga">Rp 55.000</p>
+                    <button type="button">Tambah ke Keranjang</button>
+                </article>
+
+                <article class="produk-card" id="produk-apple-2">
+                    <img src="Glaze15.jpeg" alt="Casing iPhone 15 Lucu">
+                    <h3>iPhone 15 - Glaze Pink</h3>
+                    <p class="harga">Rp 95.000</p>
+                    <button type="button">Tambah ke Keranjang</button>
+                </article>
+
+            </div>
+        </section>
+    </main>
+
+        <footer style="background-color: #333; color: white; text-align: center; padding: 30px 20px;">
+        <div style="margin-bottom: 20px;">
+            <p style="font-weight: bold; margin-bottom: 5px;"><i class="fas fa-map-marker-alt" style="color: #057222;"></i> Lokasi Kami:</p>
+            <p style="font-size: 0.9rem; opacity: 0.9; line-height: 1.4;">
+                Jl. Cipedes, Kec. Sukajadi No 18<br>
+                Bandung, Jawa Barat 40162
+            </p>
+        </div>
+
+        <p style="margin-bottom: 10px; font-weight: bold;">Hubungi Kami:</p>
+        
+        <div style="font-size: 2rem; margin-bottom: 20px;">
+            <a href="https://wa.me/628882371480" target="_blank" style="color: #25d366; margin: 0 15px; transition: 0.3s; text-decoration: none;">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+            
+            <a href="https://www.instagram.com/nsfafaa?igsh=MXg1NXo4bG5uMW1hOQ==" target="_blank" style="color: #e428da; margin: 0 15px; transition: 0.3s; text-decoration: none;">
+                <i class="fab fa-instagram"></i>
+            </a>
+        </div>
+
+        <p style="font-size: 0.8rem; opacity: 0.6; border-top: 1px solid #444; padding-top: 15px;">
+            &copy; 2026 Fafa Land Case. All rights reserved.
+        </p>
+    </footer>
+<div id="cartModal" class="modal-cart">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeCart()" style="cursor:pointer; float:right; font-size:28px; font-weight:bold;">&times;</span>
+            <h2 style="color: #e428da;">Isi Keranjang Kamu</h2>
+            <hr>
+            <div id="cart-items-list" style="margin-top: 15px;">
+                <p style="text-align: center;">Keranjang masih kosong nih...</p>
+            </div>
+            <button onclick="checkoutWA()" style="width: 100%; background: #28a745; color: white; border: none; padding: 12px; margin-top: 20px; border-radius: 5px; cursor: pointer; font-weight: bold;">Checkout ke WhatsApp</button>
+        </div>
+    </div>
+
+    <script>
+        let cart = [];
+        const cartCountElement = document.getElementById('cart-count');
+        const cartListElement = document.getElementById('cart-items-list');
+
+        // Fungsi Tambah Produk
+        document.querySelectorAll('.produk-card button').forEach(button => {
+            button.addEventListener('click', (e) => {
+                const card = e.target.closest('.produk-card');
+                const nama = card.querySelector('h3').innerText;
+                const harga = card.querySelector('.harga').innerText;
+
+                cart.push({ nama, harga });
+                updateCartUI();
+                alert(nama + " masuk keranjang!");
+            });
+        });
+
+        function updateCartUI() {
+            // Update angka merah di navigasi atas
+            const allCartCounts = document.querySelectorAll('#cart-count');
+            allCartCounts.forEach(el => {
+                el.innerText = cart.length;
+                el.style.display = cart.length > 0 ? 'block' : 'none';
+            });
+
+            // Update isi daftar di dalam modal
+            if (cart.length === 0) {
+                cartListElement.innerHTML = '<p style="text-align: center;">Keranjang masih kosong nih...</p>';
+            } else {
+                cartListElement.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <span>${item.nama}</span>
+                        <span style="font-weight: bold; color: #e428da;">${item.harga}</span>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Fungsi Membuka Modal
+        function openCart() {
+            document.getElementById('cartModal').style.display = 'block';
+        }
+
+        // Fungsi Menutup Modal
+        function closeCart() {
+            document.getElementById('cartModal').style.display = 'none';
+        }
+
+        // Fungsi Checkout via WA
+        function checkoutWA() {
+            if (cart.length === 0) return alert("Keranjang kamu masih kosong!");
+            let pesan = "Halo Fafa Land Case, saya mau pesan:\n\n";
+            cart.forEach(item => pesan += `- ${item.nama} (${item.harga})\n`);
+            window.open(`https://wa.me/628882371480?text=${encodeURIComponent(pesan)}`, '_blank');
+        }
+
+        // Klik di luar kotak modal untuk menutup
+        window.onclick = function(event) {
+            const modal = document.getElementById('cartModal');
+            if (event.target == modal) {
+                closeCart();
+            }
+        }
+    </script>
+</body>
+</html>
